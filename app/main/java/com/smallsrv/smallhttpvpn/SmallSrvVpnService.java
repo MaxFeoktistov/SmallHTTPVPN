@@ -115,7 +115,7 @@ public class SmallSrvVpnService extends VpnService implements Handler.Callback {
         try {
             if (message.what != R.string.disconnected) {
                 updateForegroundNotification(message.what);
-            } else stopForeground(true);
+            } else stopForeground(STOP_FOREGROUND_REMOVE);
         }
         catch (Exception ex)
         {
@@ -218,7 +218,7 @@ public class SmallSrvVpnService extends VpnService implements Handler.Callback {
 
         setConnectingThread(null);
         setConnection(null);
-        stopForeground(true);
+        stopForeground(STOP_FOREGROUND_REMOVE);
         mConn = null;
     }
 
@@ -243,7 +243,7 @@ public class SmallSrvVpnService extends VpnService implements Handler.Callback {
                     startForeground(1, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
                 }
             } catch (Exception e) {
-                Log.e(TAG, String.format("Error update Notification %u", message), e);
+                Log.e(TAG, String.format("Error update Notification %d", message), e);
             }
         }
         else

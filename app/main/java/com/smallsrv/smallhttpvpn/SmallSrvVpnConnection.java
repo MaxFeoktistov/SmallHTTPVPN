@@ -135,6 +135,7 @@ public class SmallSrvVpnConnection implements Runnable {
     private static final String KEY_ALGORITHM = "RSA";
     private static final int KEY_SIZE = 2048;
     private static final String SIGNATURE_ALGORITHM = "SHA256WithRSA";
+    //private static X500PrivateCredential credential = null;
     public static final String[] TLSv = {"TLS", "TLSv1.3", "TLSv1.2", "TLSv1.1"};
 
     public  static final String[] enabledProtocols = {"TLSv1.3", "TLSv1.2"};
@@ -687,7 +688,7 @@ public class SmallSrvVpnConnection implements Runnable {
             msg_sendet = true;
             throw new IllegalArgumentException("Can't get IP ");
         }
-        ipv4 = Integer.parseInt(t,16);
+        ipv4 = Long.parseLong(t, 16);
         String ip = String.format("%d.%d.%d.%d", ipv4&0xFF, (ipv4>>8)&0xFF, (ipv4>>16)&0xFF, (ipv4>>24)&0xFF ) ;
 
         t = tunel.getHeaderField("mask");
