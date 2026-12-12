@@ -16,11 +16,15 @@
 
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="match_parent"
+        android:fitsSystemWindows="true"
+        android:fillViewport="true"
+    >
+
     <LinearLayout android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="3mm"
+            android:padding="2dp"
             android:spinnerMode="dialog"
         >
 
@@ -29,23 +33,34 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:spinnerMode="dropdown"
-            android:hint="History"
+            android:hint="@string/history1"
             android:minHeight="48dp"
+            android:layout_marginTop="8dp"
             />
         <TextView style="@style/item" android:text="@string/address"/>
-        <EditText style="@style/item" android:id="@+id/address" android:hint="example.com/$_vpn_$" android:layout_width="match_parent" android:minHeight="48dp" />
+        <EditText style="@style/item" android:id="@+id/address"
+            android:hint="example.com/$_vpn_$"
+            android:layout_width="match_parent" android:minHeight="48dp"
+            android:inputType="text" />
 
 
         <!-- TextView style="@style/item" android:text="@string/port"/>
         <EditText style="@style/item" android:id="@+id/port" android:inputType="number"/ -->
 
         <TextView style="@style/item" android:text="@string/uname"  android:hint="user" />
-        <EditText style="@style/item" android:id="@+id/uname" android:hint="proxy_user" android:layout_width="match_parent" android:minHeight="48dp"/>
+        <EditText style="@style/item" android:id="@+id/uname"
+            android:hint="proxy_user"
+            android:layout_width="match_parent"
+            android:minHeight="48dp"  android:inputType="text" />
 
         <TextView style="@style/item" android:text="@string/secret"/>
 
-        <EditText style="@style/item" android:id="@+id/secret" android:password="true"
-            android:inputType="textPassword" android:layout_width="match_parent" android:minHeight="48dp"  android:hint="qwerty" />
+        <EditText style="@style/item" android:id="@+id/secret"
+            android:password="true"
+            android:inputType="textPassword"
+            android:layout_width="match_parent"
+            android:minHeight="48dp"  android:hint="qwerty"
+            />
         <CheckBox  style="@style/item" android:id="@+id/show_pass" android:text="@string/show_password" android:minHeight="48dp" />
         <CheckBox  style="@style/item" android:id="@+id/lan" android:text="@string/access_to_local_network_only_do_not_change_routing" android:minHeight="48dp" />
 
@@ -76,7 +91,10 @@
         <Button style="@style/item" android:id="@+id/connect" android:text="@string/connect"  android:textStyle="bold" />
         <Button style="@style/item" android:id="@+id/disconnect" android:text="@string/disconnect" android:textStyle="bold" />
         <TextView style="@style/item" android:id="@+id/app_status" android:text="" android:minHeight="48dp" />
-        <TextView style="@style/item" android:id="@+id/cert" android:text="" android:minHeight="96dp" android:visibility="invisible"
+        <TextView style="@style/item" android:id="@+id/cert" android:text=""
+            android:layout_height="0dp"
+            android:minHeight="96dp"
+            android:visibility="invisible"
             android:layout_width="wrap_content"
             android:ellipsize="none"
             android:maxLines="6"
@@ -84,6 +102,8 @@
             android:scrollHorizontally="false"
             android:singleLine="false"
             android:inputType="textMultiLine"
+            android:fontFamily="monospace"
+            android:textSize="11sp"
             android:layout_weight="1"/>
         <Button style="@style/item" android:id="@+id/trast" android:text="@string/trast_to_this_certificate" android:visibility="invisible" android:textStyle="bold" />
         <!-- TextView

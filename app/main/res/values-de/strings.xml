@@ -1,0 +1,40 @@
+<resources>
+    
+    
+    <string name="port">Server-Port:</string>
+    <string name="uname">Benutzername:</string>
+    <string name="secret">Passwort:</string>
+    <string name="connect">Verbinden!</string>
+    <string name="disconnect">Trennen!</string>
+
+    <string name="allowed">Erlauben</string>
+    <string name="disallowed">Nicht zulassen</string>
+
+    <string name="connecting">VPN stellt eine Verbindung her.</string>
+    <string name="connected">VPN ist verbunden!</string>
+    <string name="disconnected">VPN ist getrennt!</string>
+    <string name="badserverkey">Ungültiger Parameterserver/Schlüssel</string>
+    <string name="bad_pass">\\"Ungültiger Benutzer/Passwort\\"</string>
+    <string name="bad_url" >Ungültiger Servername/Schlüssel</string>
+    <string name="urlnotvpn">Dieser Server/Schlüssel ist kein VPN-Server</string>
+    <string name="handshake_failed">TLS-Handshake ist fehlgeschlagen</string>
+    <string name="new_ser">Unbekanntes Zertifikat auf Remote-Server</string>
+    <string name="trast_to_this_certificate">Vertrauen Sie diesem Zertifikat</string>
+    <string name="remove_stored_servers">Vergessen Sie alle gespeicherten Server</string>
+    <string name="remove_all_known_sertificates">Vergessen Sie alle bekannten Zertifikate</string>
+    <string name="remove_current_server">Vergessen Sie den aktuellen Server</string>
+    <string name="limover" >\\"Überlauf begrenzen\\"</string>
+    <string name="show_password">Passwort anzeigen</string>
+    <string name="access_to_local_network_only_do_not_change_routing">Zugriff nur auf lokales Netzwerk</string>
+    <string name="unknown_sert">Unbekanntes Zertifikat:</string>
+    <string name="cantconnect">Es kann keine Verbindung hergestellt werden</string>
+    
+    <string name="limits_info">„Limits verbleibend (Mb) ein-/ausgehend, bis zu (UTC):
+pro Stunde %1$7d / %2$7d, %3$s
+pro Tag %4$7d / %5$7d, %6$s
+pro Monat %7$7d / %8$7d, %9$s\"</string>
+    <string name="copy_current_server">Aktuellen Server kopieren</string>
+    <string name="share_current_server">Aktuellen Server teilen</string>
+    <string name="paste_url_str">Paste URL</string>
+
+</resources>

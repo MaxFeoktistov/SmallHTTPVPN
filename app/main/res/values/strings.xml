@@ -16,42 +16,41 @@
  -->
 
 <resources>
-    <string name="app">Small HTTP VPN</string>
-    <string name="address">Server_Address/vpn_key (example.com/$_vpn_$):</string>
+    <string name="app" translatable="false">Small HTTP VPN</string>
+    <string name="address" translatable="false">Server_Address/vpn_key (example.com/$_vpn_$):</string>
     <string name="port">Server Port:</string>
     <string name="uname">User name:</string>
     <string name="secret">Password:</string>
     <string name="connect">Connect!</string>
     <string name="disconnect">Disconnect!</string>
-    <string name="proxyhost">HTTP proxy hostname</string>
-    <string name="proxyport">HTTP proxy port</string>
 
-    <string name="packages">Packages (comma separated):</string>
     <string name="allowed">Allow</string>
     <string name="disallowed">Disallow</string>
 
-    <string name="connecting">VPN is connecting...</string>
+    <string name="connecting">VPN is connecting..</string>
     <string name="connected">VPN is connected!</string>
     <string name="disconnected">VPN is disconnected!</string>
-    <string name="incomplete_proxy_settings">
-        Incomplete proxy settings. For HTTP proxy we require both hostname and port settings.
-    </string>
-    <string name="unknown_package_names">
-        Some of the specified package names do not correspond to any installed packages.
-    </string>
-    <string name="badserverkey">Bad parametr server/key</string>
+    <string name="badserverkey">Bad parameter server/key</string>
     <string name="bad_pass">\"Bad user/password\"</string>
-    <string name="bad_url">Bad server name/key</string>
+    <string name="bad_url" >Bad server name/key</string>
     <string name="urlnotvpn">This server/key isn\'t VPN server</string>
     <string name="handshake_failed">TLS handshake failed</string>
-    <string name="new_ser">Unkow sertificate on remote server</string>
-    <string name="trast_to_this_certificate">Trast to this certificate</string>
+    <string name="new_ser">Unknow certificate on remote server</string>
+    <string name="trast_to_this_certificate">Trust to this certificate</string>
     <string name="remove_stored_servers">Forget all stored servers</string>
     <string name="remove_all_known_sertificates">Forget all known certificates</string>
     <string name="remove_current_server">Forget current server</string>
-    <string name="limover">\"Limit overflow\"</string>
+    <string name="limover" >\"Limit overflow\"</string>
     <string name="show_password">Show password</string>
     <string name="access_to_local_network_only_do_not_change_routing">Access to local network only</string>
-    <string name="unknown_sert">Unknown sertificate:</string>
+    <string name="unknown_sert">Unknown certificate:</string>
     <string name="cantconnect">Can\'t connect</string>
+    <string name="history1" translatable="false">History</string>
+    <string name="limits_info">"Limits left (Mb) in / out, up to (UTC):
+per hour    %1$7d / %2$7d, %3$s
+per day     %4$7d / %5$7d, %6$s
+per month   %7$7d / %8$7d, %9$s"</string>
+    <string name="copy_current_server">Copy current server</string>
+    <string name="share_current_server">Share current server</string>
+    <string name="paste_url_str">Paste URL</string>
 </resources>

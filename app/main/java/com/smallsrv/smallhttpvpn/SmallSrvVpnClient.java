@@ -22,8 +22,10 @@
 package com.smallsrv.smallhttpvpn;
 
 import android.app.Activity;
+import android.content.ClipDescription;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.net.VpnService;
 import android.os.Bundle;
 import android.os.Handler;
@@ -50,6 +52,20 @@ import java.util.Map;
 import java.util.Timer;
 import java.util.TimerTask;
 
+import java.text.SimpleDateFormat;
+import java.util.Locale;
+import java.util.TimeZone;
+
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.content.Intent;
+
+
+//import java.time.Instant;
+//import java.time.ZoneId;
+//import java.time.format.DateTimeFormatter;
+
 public class SmallSrvVpnClient extends Activity {
     public interface Prefs {
         String NAME = "connection";
@@ -65,12 +81,14 @@ public class SmallSrvVpnClient extends Activity {
     CheckBox showPas;
     CheckBox LANonly;
     TextView mStatus;
+    //TextView mLimits;
     public Timer mTimer;
     public TimerTask mTimerTask;
     public long  mUpdateTime = 0;
     public long in_kbytes = 0;
     public long out_kbytes = 0;
 
+    public boolean isLimitsUpdated = false;
     public boolean isInvisible;
 
     TextView cert;
@@ -84,16 +102,29 @@ public class SmallSrvVpnClient extends Activity {
     SharedPreferences prefs;
     private Menu mmenu;
 
+    private TextView serverAddress;
+    private TextView userName;
+    private TextView sharedSecret;
 
+    private static final SimpleDateFormat DATE_FMT;
 
+    static {
+        DATE_FMT = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US);
+        DATE_FMT.setTimeZone(TimeZone.getTimeZone("UTC"));
+    }
+
+    private String formatUtcTime(long epochSeconds) {
+        return DATE_FMT.format(new java.util.Date(epochSeconds * 1000L));
+    }
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.form);
 
-        final TextView serverAddress = findViewById(R.id.address);
-        final TextView userName = findViewById(R.id.uname);
-        final TextView sharedSecret = findViewById(R.id.secret);
+        serverAddress = findViewById(R.id.address);
+        userName = findViewById(R.id.uname);
+        sharedSecret = findViewById(R.id.secret);
+
         final Button ConBut = findViewById(R.id.connect);
         cert = (TextView) findViewById(R.id.cert);
         buttonTrast = (Button) findViewById(R.id.trast);
@@ -101,6 +132,7 @@ public class SmallSrvVpnClient extends Activity {
         showPas = findViewById(R.id.show_pass);
         LANonly = findViewById(R.id.lan);
         mStatus = findViewById(R.id.app_status);
+        //mLimits = findViewById(R.id.app_limits);
         prefs = getSharedPreferences(Prefs.NAME, MODE_PRIVATE);
         serverAddress.setText(prefs.getString(Prefs.SERVER_ADDRESS, ""));
         userName.setText(prefs.getString(Prefs.USER_NAME, ""));
@@ -118,6 +150,7 @@ public class SmallSrvVpnClient extends Activity {
             }
             mStatus.setText("Conecting..");
             mUpdateTime = System.currentTimeMillis();
+            isLimitsUpdated = false;
 
             t = String.format("%s;%s;%s", serv_address, userName.getText().toString(),
                               sharedSecret.getText().toString());
@@ -135,7 +168,8 @@ public class SmallSrvVpnClient extends Activity {
               i = lServers.indexOf(cfg);
             }
             if(i>=0)listbox.setSelection(i);
-                                  Intent intent = VpnService.prepare(SmallSrvVpnClient.this);
+
+            Intent intent = VpnService.prepare(SmallSrvVpnClient.this);
             if (intent != null) {
                 startActivityForResult(intent, 0);
             } else {
@@ -205,11 +239,14 @@ public class SmallSrvVpnClient extends Activity {
                         try {
                             String t = prefs.getString("c_"+s, "");
                             if (!t.equals("")) {
+                                setFromText(t);
+                                /*
                                 String[] tt = t.split(";", 4);
 
                                 serverAddress.setText(tt[0]);
                                 userName.setText(tt[1]);
                                 sharedSecret.setText(tt[2]);
+                                */
                             }
                         }catch (Exception ex)
                         {
@@ -235,8 +272,10 @@ public class SmallSrvVpnClient extends Activity {
                 SmallSrvVpnService mService = SmallSrvVpnService.getInstance();
 
                 if (mUpdateTime < mService.mUpdateTime) {
-                    mStatus.setText(mService.strStatus);
-                    mUpdateTime = mService.mUpdateTime;
+                  mStatus.setText(mService.strStatus);
+                  mUpdateTime = mService.mUpdateTime;
+
+                  showLimits(mService);
                 }
 
                 if(mService.iStatus == 1 && mService.mConn != null)
@@ -247,10 +286,14 @@ public class SmallSrvVpnClient extends Activity {
                         in_kbytes = i;
                         out_kbytes = o;
                         mStatus.setText(String.format("In: %dKb Out: %dKb", i, o));
+
                     }
+
+                    showLimits(mService);
                 }
 
-                if (mService.iStatus == -1 && mService.VrongSert != null) {
+                if (mService.iStatus == -1 && mService.VrongSert != null)
+                {
 
                     cert.setVisibility(View.VISIBLE);
                     buttonTrast.setVisibility(View.VISIBLE);
@@ -265,6 +308,44 @@ public class SmallSrvVpnClient extends Activity {
 
         };
 
+        handleIncomingIntent(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+
+        handleIncomingIntent(intent);
+    }
+
+    private void handleIncomingIntent(Intent intent) {
+        if (intent == null) return;
+
+        String action = intent.getAction();
+
+        if(Intent.ACTION_VIEW.equals(action))
+        {
+          Uri data = intent.getData();
+          if(data != null) {
+            String fragment = data.getFragment();
+
+            if (fragment != null)
+            {
+              setFromText(fragment);
+              /*
+              String[] tt = fragment.split(";", 4);
+
+              if( tt.length >= 3 && tt[0] != null && !tt[0].isEmpty())
+              {
+                serverAddress.setText(tt[0]);
+                userName.setText(tt[1]);
+                sharedSecret.setText(tt[2]);
+              }
+              */
+            }
+          }
+        }
     }
 
     String getCfgByServer(String serv_address)
@@ -383,6 +464,35 @@ public class SmallSrvVpnClient extends Activity {
             }
             return true;
         }
+        if(id == R.id.cp_current)
+        {
+          try{
+            copyToClipboard(makeCfgString());
+          }
+          catch (Exception ex)
+          {
+            Log.e("smallsrvvpn_log_serv", "Copy cfg error");
+          }
+          return true;
+        }
+        if(id == R.id.share_current)
+        {
+          try{
+            shareConfig(makeCfgString());
+          }
+          catch (Exception ex)
+          {
+            Log.e("smallsrvvpn_log_serv", "Share cfg error");
+          }
+          return true;
+        }
+        if(id == R.id.paste_url)
+        {
+          pasteFromClipboard();
+          return true;
+        }
+
+
 
         return super.onOptionsItemSelected(item);
     }
@@ -396,5 +506,139 @@ public class SmallSrvVpnClient extends Activity {
 
     private Intent getServiceIntent() {
         return new Intent(this, SmallSrvVpnService.class);
+    }
+
+    public String makeCfgString()
+    {
+      int pos = listbox.getSelectedItemPosition();
+
+      String s=lServers.get(pos);
+      String t = prefs.getString("c_"+s, "");
+      if (!t.isEmpty()) {
+        return  "https://smallsrv.com/smallhttpvpn/#" + t;
+         //+ "\nsmallhttpvpn://smallsrv.com/smallhttpvpn/#" + t;
+      }
+      return "";
+    }
+    /*
+    public String makeHtmlCfgString()
+    {
+        int pos = listbox.getSelectedItemPosition();
+
+        String s=lServers.get(pos);
+        String t = prefs.getString("c_"+s, "");
+        if (!t.isEmpty()) {
+            return  "<a href='https://smallsrv.com/smallhttpvpn/#" + t +
+                    "' >https://smallsrv.com/smallhttpvpn/#" +
+                    t + "</a><br>"
+                    + "\n<a href='smallhttpvpn://smallsrv.com/smallhttpvpn/#" + t
+                    + "' >smallhttpvpn://smallsrv.com/smallhttpvpn/#" + t + "</a><br>";
+        }
+        return "";
+    }
+    */
+    public void copyToClipboard(String textToCopy) {
+      ClipboardManager clipboard = (ClipboardManager)  getSystemService(Context.CLIPBOARD_SERVICE);
+
+      if (clipboard != null) {
+        ClipData clip = ClipData.newPlainText("VPN Config", textToCopy);
+
+        clipboard.setPrimaryClip(clip);
+
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.TIRAMISU) {
+          Toast.makeText(this, "Copied to clipboard", Toast.LENGTH_SHORT).show();
+        }
+
+      }
+    }
+
+    public void setFromText(String t)
+    {
+      String[] tt = t.split(";", 4);
+
+      if(tt.length >= 3  && tt[0] != null && !tt[0].isEmpty()) {
+        serverAddress.setText(tt[0]);
+        userName.setText(tt[1]);
+        sharedSecret.setText(tt[2]);
+      }
+    }
+
+    public void pasteFromClipboard() {
+      try {
+        ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+        if (clipboard.hasPrimaryClip() && clipboard.getPrimaryClipDescription().hasMimeType(ClipDescription.MIMETYPE_TEXT_PLAIN)) {
+          ClipData.Item item = clipboard.getPrimaryClip().getItemAt(0);
+          String pasteData = item.getText().toString();
+          if(!pasteData.isEmpty())
+          {
+            int n = pasteData.indexOf("#");
+            if (n >=0 ) {
+              pasteData = pasteData.substring(n + 1);
+            }
+            setFromText(pasteData);
+          }
+        }
+      }
+      catch (Exception ex)
+      {
+        Log.e("smallsrvvpn_log_serv", "Paste cfg error");
+      }
+    }
+
+    public void shareConfig(String textToShare) {
+      Intent sendIntent = new Intent();
+      sendIntent.setAction(Intent.ACTION_SEND);
+      sendIntent.putExtra(Intent.EXTRA_TEXT, textToShare);
+      //sendIntent.putExtra(Intent.EXTRA_HTML_TEXT, makeHtmlCfgString());
+      sendIntent.setType("text/plain");
+
+      Intent shareIntent = Intent.createChooser(sendIntent, "VPN Config");
+
+      startActivity(shareIntent);
+    }
+
+    public void showLimits(SmallSrvVpnService mService)
+    {
+      if((! isLimitsUpdated) && mService.iStatus == 1 && mService.mConn != null)
+      {
+        final long[] lim = mService.mConn.limits;
+        // Log.i("smallsrvvpn_log", "Limits " + lim[2]);
+
+        if(lim[2] != 0)
+        {
+          // private static final DateTimeFormatter DATE_FMT =
+          //                        DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm").withZone(ZoneOffset.UTC);
+
+          /*
+           *                            mLimits.setText(String.format(
+           *                              "Limits left (Mb) in / out, up to (UTC):\n" +
+           *                              "per hour    %5d / %5d, %s\n" +
+           *                              "per day     %5d / %5d, %s\n" +
+           *                              "per month   %5d / %5d, %s",
+           *                              mService.mConn.limits[0], mService.mConn.limits[1],
+           *                              DATE_FMT.format(Instant.ofEpochSecond(mService.mConn.limits[2])),
+           *                              mService.mConn.limits[3], mService.mConn.limits[4],
+           *                              DATE_FMT.format(Instant.ofEpochSecond(mService.mConn.limits[5])),
+           *                              mService.mConn.limits[6], mService.mConn.limits[7],
+           *                              DATE_FMT.format(Instant.ofEpochSecond(mService.mConn.limits[8]))
+           *                            ));
+           */
+          cert.setVisibility(View.VISIBLE);
+          cert.setText(getString(R.string.limits_info,
+                                 lim[0], lim[1], formatUtcTime(lim[2]),
+                                 lim[3], lim[4], formatUtcTime(lim[5]),
+                                 lim[6], lim[7], formatUtcTime(lim[8])
+          ));
+
+
+            /* Log.i("smallsrvvpn_log", "Limits " + getString(R.string.limits_info,
+                                                         lim[0], lim[1], formatUtcTime(lim[2]),
+                                                         lim[3], lim[4], formatUtcTime(lim[5]),
+                                                         lim[6], lim[7], formatUtcTime(lim[8])) ) ;
+             */
+        }
+
+        isLimitsUpdated = true;
+      }
     }
 }

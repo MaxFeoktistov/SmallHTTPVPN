@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 /*
- * Copyright (C) 2024 Maksim Feoktistov
+ * Copyright (C) 2024-2026 Maksim Feoktistov
  * Adapted Android example to Small HTTP server HTTPS VPN
  * Contact addresses for Email:  support@smallsrv.com
  */
@@ -62,6 +62,7 @@ import javax.net.ssl.TrustManagerFactory;
 import javax.net.ssl.X509TrustManager;
 import javax.security.auth.x500.X500Principal;
 import org.conscrypt.Conscrypt;
+import java.util.Random;
 
 public class SmallSrvVpnConnection implements Runnable {
     /**
@@ -131,6 +132,7 @@ public class SmallSrvVpnConnection implements Runnable {
     public long out_bytes = 0;
     boolean msg_sendet = false;
     boolean LAN_only = false;
+    public final long[] limits = new long[9];
 
     private static final String KEY_ALGORITHM = "RSA";
     private static final int KEY_SIZE = 2048;
@@ -452,6 +454,18 @@ public class SmallSrvVpnConnection implements Runnable {
         return t;
     };
 
+    public byte[] RandomStr()
+    {
+        Random random = new Random();
+        int targetLength = 1 + random.nextInt(127);
+        byte[] t = new byte[targetLength];
+
+        for (int i = 0; i < targetLength; i++) {
+            t[i] = (byte) (65 + random.nextInt(25));
+        };
+
+        return t;
+    };
 
     private boolean run(int debug_mode)
             throws IOException, InterruptedException, IllegalArgumentException {
@@ -499,8 +513,9 @@ public class SmallSrvVpnConnection implements Runnable {
           tunel.setRequestProperty("tun", "0");
           if(ipv4 !=0 ) tunel.setRequestProperty("reconnect", String.format("%X",ipv4));
 
-         // Log.i(getTag(), "Lb 3");
+          tunel.setRequestProperty("rnd", new String(RandomStr()));
 
+         // Log.i(getTag(), "Lb 3");
 
           // Connect to the server.
           tunel.req += "\r\n";
@@ -636,6 +651,11 @@ public class SmallSrvVpnConnection implements Runnable {
             msg_sendet = true;
           }
         }
+        catch (IllegalArgumentException e) {
+          mService.strStatus = "Error" + e.getMessage();
+          mService.iStatus = -4;
+          mService.mUpdateTime = System.currentTimeMillis();
+        }
         catch (Exception e) {
           Log.e(getTag(), "Connection closed", e);
         }
@@ -677,7 +697,6 @@ public class SmallSrvVpnConnection implements Runnable {
         int mtu;
         int preflen;
         String route;
-        int routepref;
         long maskl;
 
         String t = tunel.getHeaderField("ip");
@@ -708,6 +727,19 @@ public class SmallSrvVpnConnection implements Runnable {
               preflen++;
           }
         }
+        String slimits = tunel.getHeaderField("Limits");
+        if( slimits != null ) {
+          String[] parts = slimits.trim().split("[ \t,]+");
+
+          //Log.i(getTag(), "Limits: " + slimits + "len: = " + parts.length);
+          if(parts.length >= 8) {
+              for (int j = 0; j < 9; j++) {
+                  limits[j] = Long.parseLong(parts[j], 16);
+              }
+          }
+
+        }
+
         //Log.i(getTag(), "ip: " + ip + "/" + String.valueOf(preflen));
 
         VpnService.Builder builder = mService.new Builder();
@@ -715,17 +747,19 @@ public class SmallSrvVpnConnection implements Runnable {
         try {
           builder.setMtu(mMtu); i++;
           builder.addAddress(ip,  preflen);  i++;
-          if(!LAN_only) builder.addRoute(mRoute, mRoutepr);
-
-          i++;
-          String dns = tunel.getHeaderField("dns");
-          if( dns != null ){
+          if (!LAN_only) {
+            builder.addRoute(mRoute, mRoutepr);
+            i++;
+            String dns = tunel.getHeaderField("dns");
+            if( dns != null ){
               for(String str: dns.split("[, ]+")) {
-                  //Log.i(getTag(), "dns:" + str);
-                  builder.addDnsServer(str);
+                //Log.i(getTag(), "dns:" + str);
+                builder.addDnsServer(str);
               }
-                i++;
+              i++;
+            }
           }
+
           if (Build.VERSION.SDK_INT >= 29 /*Build.VERSION_CODES.LOLLIPOP*/) {
                 builder.setMetered(false);
           }
@@ -740,7 +774,7 @@ public class SmallSrvVpnConnection implements Runnable {
         synchronized (mService) {
             vpnInterface = builder.establish();
             if(vpnInterface == null) {
-                throw new IllegalArgumentException("Cant build TUN object\n" );
+                throw new IllegalArgumentException("Cant build TUN object" );
             }
             if (mOnEstablishListener != null) {
                 mOnEstablishListener.onEstablish(vpnInterface);

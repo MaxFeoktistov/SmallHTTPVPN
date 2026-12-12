@@ -1,0 +1,41 @@
+<resources>
+    
+    
+    <string name="port">Porta do servidor:</string>
+    <string name="uname">Nome de usuário:</string>
+    <string name="secret">Senha:</string>
+    <string name="connect">Conectar!</string>
+    <string name="disconnect">Desconecte!</string>
+
+    <string name="allowed">Permitir</string>
+    <string name="disallowed">Proibir</string>
+
+    <string name="connecting">VPN está se conectando..</string>
+    <string name="connected">VPN está conectada!</string>
+    <string name="disconnected">A VPN está desconectada!</string>
+    <string name="badserverkey">Servidor/chave de parâmetro incorreto</string>
+    <string name="bad_pass">\"Usuário/senha incorretos\"</string>
+    <string name="bad_url" >Nome/chave de servidor incorreto</string>
+    <string name="urlnotvpn">Este servidor/chave não é um servidor VPN</string>
+    <string name="handshake_failed">Falha no handshake TLS</string>
+    <string name="new_ser">Certificado desconhecido no servidor remoto</string>
+    <string name="trast_to_this_certificate">Confie neste certificado</string>
+    <string name="remove_stored_servers">Esqueça todos os servidores armazenados</string>
+    <string name="remove_all_known_sertificates">Esqueça todos os certificados conhecidos</string>
+    <string name="remove_current_server">Esqueça o servidor atual</string>
+    <string name="limover" >\"Limitar estouro\"</string>
+    <string name="show_password">Mostrar senha</string>
+    <string name="access_to_local_network_only_do_not_change_routing">Acesso apenas à rede local</string>
+    <string name="unknown_sert">Certificado desconhecido:</string>
+    <string name="cantconnect">Não consigo conectar</string>
+    <string name="limits_info">"Limites restantes (Mb) ent. / saí., até (UTC):
+por hora    %1$7d / %2$7d, %3$s
+por dia     %4$7d / %5$7d, %6$s
+por mês     %7$7d / %8$7d, %9$s"</string>
+    <string name="copy_current_server">Copiar servidor atual</string>
+    <string name="share_current_server">Compartilhar servidor atual</string>
+    <string name="paste_url_str">Colar URL</string>
+
+
+
+</resources>

@@ -1,0 +1,40 @@
+<resources>
+    
+    
+    <string name="port">서버 포트:</string>
+    <string name="uname">사용자 이름:</string>
+    <string name="secret">비밀번호:</string>
+    <string name="connect">연결하다!</string>
+    <string name="disconnect">연결을 끊으세요!</string>
+
+    <string name="allowed">허용하다</string>
+    <string name="disallowed">허용하지 않음</string>
+
+    <string name="connecting">VPN이 연결 중입니다..</string>
+    <string name="connected">VPN이 연결되었습니다!</string>
+    <string name="disconnected">VPN 연결이 끊어졌습니다!</string>
+    <string name="badserverkey">잘못된 매개변수 서버/키</string>
+    <string name="bad_pass">\"잘못된 사용자/비밀번호\"</string>
+    <string name="bad_url" >잘못된 서버 이름/키</string>
+    <string name="urlnotvpn">이 서버/키는 VPN 서버가 아닙니다</string>
+    <string name="handshake_failed">TLS 핸드셰이크 실패</string>
+    <string name="new_ser">원격 서버의 알 수 없는 인증서</string>
+    <string name="trast_to_this_certificate">이 인증서를 신뢰하세요</string>
+    <string name="remove_stored_servers">저장된 모든 서버를 잊어버림</string>
+    <string name="remove_all_known_sertificates">알려진 모든 인증서를 잊어버림</string>
+    <string name="remove_current_server">현재 서버를 잊어버리세요</string>
+    <string name="limover" >\"오버플로 제한\"</string>
+    <string name="show_password">비밀번호 표시</string>
+    <string name="access_to_local_network_only_do_not_change_routing">로컬 네트워크에만 액세스</string>
+    <string name="unknown_sert">알 수 없는 인증서:</string>
+    <string name="cantconnect">연결할 수 없습니다</string>
+    <string name="limits_info">"남은 제한 (Mb) 수신 / 발신, 만료 (UTC):
+시간당     %1$7d / %2$7d, %3$s
+일당      %4$7d / %5$7d, %6$s
+월당      %7$7d / %8$7d, %9$s"</string>
+    <string name="copy_current_server">현재 서버 복사</string>
+    <string name="share_current_server">현재 서버 공유</string>
+    <string name="paste_url_str">Paste URL</string>
+
+
+</resources>

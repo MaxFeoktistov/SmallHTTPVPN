@@ -1,0 +1,40 @@
+<resources>
+    
+    
+    <string name="port">Порт сервера:</string>
+    <string name="uname">Имя пользователя:</string>
+    <string name="secret">Пароль:</string>
+    <string name="connect">Подключится</string>
+    <string name="disconnect">Отключиться</string>
+
+    <string name="allowed">Разрешить</string>
+    <string name="disallowed">Запретить</string>
+
+    <string name="connecting">VPN подключается..</string>
+    <string name="connected">VPN подключен!</string>
+    <string name="disconnected">VPN отключен!</string>
+    <string name="badserverkey">Неправельный сервер/ключ </string>
+    <string name="bad_pass">Неправельный пользователь/пароль</string>
+    <string name="bad_url">Неправильное имя/ключ сервера</string>
+    <string name="urlnotvpn">Этот сервер/ключ не является VPN-сервером</string>
+    <string name="handshake_failed">Рукопожатие TLS не удалось</string>
+    <string name="new_ser">Неизвестный сертификат на удаленном сервере</string>
+    <string name="trast_to_this_certificate">Доверять этому сертификату</string>
+    <string name="remove_stored_servers">Забыть все сохраненные сервера</string>
+    <string name="remove_all_known_sertificates">Забыть обо всех известных сертификатах</string>
+    <string name="remove_current_server">Забыть о текущем сервере</string>
+    <string name="limover">Лимит трафика исчерпан</string>
+    <string name="show_password">Показать пароль</string>
+    <string name="access_to_local_network_only_do_not_change_routing">Доступ только к локальной сети</string>
+    <string name="unknown_sert">Неизвестный сертификат:</string>
+    <string name="cantconnect">Не могу подключиться</string>
+    <string name="limits_info">"Оставшийся лимит (Mb) вход. / исх., до (UTC):
+на час      %1$7d / %2$7d, %3$s
+на день     %4$7d / %5$7d, %6$s
+на месяц    %7$7d / %8$7d, %9$s"</string>
+    <string name="copy_current_server">Копировать этот сервер</string>
+    <string name="share_current_server">Поделится этим сервером</string>
+    <string name="paste_url_str">Вставить URL</string>
+
+
+</resources>

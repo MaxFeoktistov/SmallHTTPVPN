@@ -1,0 +1,40 @@
+<resources>
+    
+    
+    <string name="port">پورت سرور:</string>
+    <string name="uname">نام کاربری:</string>
+    <string name="secret">رمز عبور:</string>
+    <string name="connect">اتصال!</string>
+    <string name="disconnect">قطع کن!</string>
+
+    <string name="allowed">اجازه دهید</string>
+    <string name="disallowed">غیر مجاز</string>
+
+    <string name="connecting">VPN در حال اتصال است..</string>
+    <string name="connected">VPN متصل است!</string>
+    <string name="disconnected">VPN قطع شده است!</string>
+    <string name="badserverkey">سرور/کلید پارامتر بد است</string>
+    <string name="bad_pass">\\"کاربر/رمز عبور بد\\"</string>
+    <string name="bad_url" >نام/کلید سرور بد</string>
+    <string name="urlnotvpn">این سرور/کلید سرور VPN نیست</string>
+    <string name="handshake_failed">دست دادن TLS ناموفق بود</string>
+    <string name="new_ser">گواهی ناشناخته در سرور راه دور</string>
+    <string name="trast_to_this_certificate">به این گواهی اعتماد کنید</string>
+    <string name="remove_stored_servers">همه سرورهای ذخیره شده را فراموش کنید</string>
+    <string name="remove_all_known_sertificates">همه گواهینامه های شناخته شده را فراموش کنید</string>
+    <string name="remove_current_server">سرور فعلی را فراموش کنید</string>
+    <string name="limover" >\\"محدود کردن سرریز\\"</string>
+    <string name="show_password">نمایش رمز عبور</string>
+    <string name="access_to_local_network_only_do_not_change_routing">فقط دسترسی به شبکه محلی</string>
+    <string name="unknown_sert">گواهی نامعلوم:</string>
+    <string name="cantconnect">نمیشه وصل شد</string>
+    
+    <string name="limits_info">\"محدودیت های باقی مانده (Mb) در داخل / خارج، تا (UTC):
+در ساعت %1$7d / %2$7d، %3$s
+در روز %4$7d / %5$7d، %6$s
+در هر ماه %7$7d / %8$7d، %9$s\"</string>
+    <string name="copy_current_server">سرور فعلی را کپی کنید</string>
+    <string name="share_current_server">سرور فعلی را به اشتراک بگذارید</string>
+    <string name="paste_url_str">Paste URL</string>
+
+</resources>

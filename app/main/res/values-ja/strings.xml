@@ -1,0 +1,38 @@
+<resources>
+    
+    
+    <string name="port">サーバーポート:</string>
+    <string name="uname">ユーザー名:</string>
+    <string name="secret">パスワード：</string>
+    <string name="connect">接続する！</string>
+    <string name="disconnect">切断してください！</string>
+
+    <string name="allowed">許可する</string>
+    <string name="disallowed">許可しない</string>
+
+    <string name="connecting">VPN 接続中です。</string>
+    <string name="connected">VPNが接続されました！</string>
+    <string name="disconnected">VPN が切断されました!</string>
+    <string name="badserverkey">不正なパラメータサーバー/キー</string>
+    <string name="bad_pass">「不正なユーザー/パスワード」</string>
+    <string name="bad_url" >不正なサーバー名/キー</string>
+    <string name="urlnotvpn">このサーバー/キーは VPN サーバーではありません</string>
+    <string name="handshake_failed">TLSハンドシェイクが失敗しました</string>
+    <string name="new_ser">リモートサーバー上の不明な証明書</string>
+    <string name="trast_to_this_certificate">この証明書を信頼します</string>
+    <string name="remove_stored_servers">保存されているサーバーをすべて忘れる</string>
+    <string name="remove_all_known_sertificates">既知の証明書をすべて忘れる</string>
+    <string name="remove_current_server">現在のサーバーを忘れる</string>
+    <string name="limover" >「オーバーフローを制限する」</string>
+    <string name="show_password">パスワードを表示</string>
+    <string name="access_to_local_network_only_do_not_change_routing">ローカルネットワークのみにアクセス</string>
+    <string name="unknown_sert">不明な証明書:</string>
+    <string name="cantconnect">接続できません</string>
+    <string name="limits_info">"残りの制限 (MB) 受信 / 送信、上限 (UTC):
+    1時間あたり %1$7d / %2$7d、%3$s
+    1日あたり %4$7d / %5$7d、%6$s
+    1ヶ月あたり %7$7d / %8$7d、%9$s"</string>
+    <string name="copy_current_server">Copy current server</string>
+    <string name="share_current_server">Share current server</string>
+    <string name="paste_url_str">Paste URL</string>
+</resources>

@@ -1,0 +1,40 @@
+<resources>
+    
+    
+    <string name="port"><![CDATA[Port du serveur :]]></string>
+    <string name="uname">Nom d\'utilisateur:</string>
+    <string name="secret">Mot de passe:</string>
+    <string name="connect">Connecter!</string>
+    <string name="disconnect"><![CDATA[Déconnectez-vous !]]></string>
+
+    <string name="allowed">Permettre</string>
+    <string name="disallowed">Refuser</string>
+
+    <string name="connecting">Le VPN se connecte..</string>
+    <string name="connected"><![CDATA[Le VPN est connecté !]]></string>
+    <string name="disconnected"><![CDATA[Le VPN est déconnecté !]]></string>
+    <string name="badserverkey">Mauvais paramètre serveur/clé</string>
+    <string name="bad_pass">\\"Utilisateur/mot de passe incorrect\\"</string>
+    <string name="bad_url" >Mauvais nom/clé de serveur</string>
+    <string name="urlnotvpn">Ce serveur/clé n\'est pas un serveur VPN</string>
+    <string name="handshake_failed">Échec de la négociation TLS</string>
+    <string name="new_ser">Certificat inconnu sur le serveur distant</string>
+    <string name="trast_to_this_certificate">Faites confiance à ce certificat</string>
+    <string name="remove_stored_servers">Oubliez tous les serveurs stockés</string>
+    <string name="remove_all_known_sertificates">Oubliez tous les certificats connus</string>
+    <string name="remove_current_server">Oublier le serveur actuel</string>
+    <string name="limover" >\\"Limiter le dépassement\\"</string>
+    <string name="show_password">Afficher le mot de passe</string>
+    <string name="access_to_local_network_only_do_not_change_routing">Accès au réseau local uniquement</string>
+    <string name="unknown_sert"><![CDATA[Certificat inconnu :]]></string>
+    <string name="cantconnect">Impossible de se connecter</string>
+    
+    <string name="limits_info"><![CDATA[\"Limites restantes (Mo) en entrée/sortie, jusqu\'à (UTC) :
+par heure %1$7d / %2$7d, %3$s
+par jour %4$7d / %5$7d, %6$s
+par mois %7$7d / %8$7d, %9$s\"]]></string>
+    <string name="copy_current_server">Copier le serveur actuel</string>
+    <string name="share_current_server">Partager le serveur actuel</string>
+    <string name="paste_url_str">Paste URL</string>
+
+</resources>
